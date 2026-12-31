@@ -19,6 +19,7 @@ import dev.abdullah.messseat.features.shared.settings.components.AccountInfoSect
 import dev.abdullah.messseat.features.shared.settings.components.AppearanceSection
 import dev.abdullah.messseat.features.shared.settings.components.HeaderSection
 import dev.abdullah.messseat.features.shared.settings.components.NotificationSection
+import dev.abdullah.messseat.features.shared.settings.components.OthersSection
 import dev.abdullah.messseat.navigation.SharedRoute
 import dev.abdullah.messseat.navigation.NavRoute
 import dev.abdullah.messseat.ui.theme.Space
@@ -83,7 +84,14 @@ fun SettingsScreen(
         item(key = "notifications") {
             NotificationSection(
                 viewModel = vm,
-                onRequestNotifications = onRequestNotifications
+                onRequestNotifications = onRequestNotifications,
+                onNavigateNotification = {onNavigate(SharedRoute.Notification)}
+            )
+        }
+
+        item(key = "others") {
+            OthersSection(
+
             )
         }
 

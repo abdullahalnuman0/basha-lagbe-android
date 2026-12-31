@@ -22,7 +22,7 @@ class PreferencesManager(
 
     val themeMode: Flow<ThemeMode> = dataStore.data.map { prefs ->
         runCatching { ThemeMode.valueOf(prefs[Keys.THEME] ?: ThemeMode.SYSTEM.name) }
-            .getOrDefault(ThemeMode.SYSTEM)
+            .getOrDefault(ThemeMode.LIGHT)
     }
 
     val inAppNotification = dataStore.data.map { prefs ->

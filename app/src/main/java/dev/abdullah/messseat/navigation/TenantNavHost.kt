@@ -32,10 +32,12 @@ import dev.abdullah.messseat.features.shared.notification.target
 import dev.abdullah.messseat.features.shared.settings.SettingsScreen
 import dev.abdullah.messseat.features.shared.user.UserScreen
 import dev.abdullah.messseat.features.tenant.home.HomeScreen
+import dev.abdullah.messseat.features.tenant.home.components.AccommodateCategory
 import dev.abdullah.messseat.features.tenant.room_details.RoomDetailsScreen
 import dev.abdullah.messseat.features.tenant.saved_post.SavedPostScreen
 import dev.abdullah.messseat.features.tenant.search.SearchScreen
 import dev.abdullah.messseat.mainViewModel
+import dev.abdullah.messseat.navigation.navtype.accommodateCategoryNavType
 import dev.abdullah.messseat.navigation.navtype.roomTenantResponseNavType
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.hazeSource
@@ -92,7 +94,8 @@ fun TenantNavHost(
                         .fillMaxSize()
                         .padding(innerPadding)
                         .consumeWindowInsets(innerPadding),
-                    startDestination = TenantRoute.Home,
+//                    startDestination = TenantRoute.Home,
+                    startDestination = SharedRoute.Settings,
                     // --- animation ---
                     enterTransition = enterPush(),
                     exitTransition = exitPush(),
@@ -114,7 +117,10 @@ fun TenantNavHost(
 
                     composable<TenantRoute.Search>(
                         enterTransition = tabEnter(), exitTransition = tabExit(),
-                        popEnterTransition = tabEnter(), popExitTransition = tabExit()
+                        popEnterTransition = tabEnter(), popExitTransition = tabExit(),
+                        typeMap = mapOf(
+                            typeOf<AccommodateCategory?>() to accommodateCategoryNavType
+                        )
                     ) {
                         SearchScreen(onNavigate = ::navigate)
                     }

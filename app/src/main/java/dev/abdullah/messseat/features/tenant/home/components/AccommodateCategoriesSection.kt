@@ -19,8 +19,10 @@ import androidx.compose.ui.unit.dp
 import dev.abdullah.messseat.core.presentation.components.AppSpacer
 import dev.abdullah.messseat.features.shared.settings.components.SectionCard
 import dev.abdullah.messseat.ui.theme.Space
+import kotlinx.serialization.Serializable
 
-private data class AccommodateCategory(
+@Serializable
+data class AccommodateCategory(
     val title: String,
     val subtitle: String
 )
@@ -37,7 +39,7 @@ private val items = listOf(
 @Composable
 fun AccommodateCategoriesSection(
     modifier: Modifier = Modifier,
-    onClick: () -> Unit
+    onClick: (AccommodateCategory) -> Unit
 ) {
 
     // Beautiful colors suitable for a white/light background
@@ -84,7 +86,7 @@ fun AccommodateCategoriesSection(
                         modifier = Modifier.weight(1f),
                         item = item,
                         color = randomColors[rowIndex * 3 + index],
-                        onClick = onClick
+                        onClick = { onClick(item) }
                     )
                 }
             }
@@ -103,8 +105,10 @@ private fun Item(
 ) {
 
 
-    SectionCard(modifier = modifier
-        .height(100.dp), onClick = onClick) {
+    SectionCard(
+        modifier = modifier
+            .height(100.dp), onClick = onClick
+    ) {
         Column(
             Modifier.fillMaxSize(),
             horizontalAlignment = Alignment.CenterHorizontally,

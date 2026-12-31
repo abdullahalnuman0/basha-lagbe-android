@@ -1,15 +1,22 @@
 package dev.abdullah.messseat.features.tenant.search
 
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import androidx.navigation.toRoute
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dev.abdullah.messseat.core.data.SessionManager
 import dev.abdullah.messseat.core.network.ApiResult
 import dev.abdullah.messseat.core.presentation.widgets.PageLoader
 import dev.abdullah.messseat.data.common.PageResponse
 import dev.abdullah.messseat.data.dto.tenant.RoomTenantResponse
+import dev.abdullah.messseat.data.enums.RoomType
 import dev.abdullah.messseat.data.repository.TenantRepository
+import dev.abdullah.messseat.domain.enums.Gender
 import dev.abdullah.messseat.features.auth.signup.LocationData
+import dev.abdullah.messseat.features.tenant.home.components.AccommodateCategory
+import dev.abdullah.messseat.navigation.TenantRoute
+import dev.abdullah.messseat.navigation.navtype.accommodateCategoryNavType
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.asStateFlow
@@ -19,12 +26,21 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
+import kotlin.reflect.typeOf
 
 @HiltViewModel
 class SearchViewModel @Inject constructor(
     private val repo: TenantRepository,
-    private val session: SessionManager
+    private val session: SessionManager,
+    savedStateHandle: SavedStateHandle
 ) : ViewModel() {
+
+    private val route =
+        savedStateHandle.toRoute<TenantRoute.Search>(
+            typeMap = mapOf(
+                typeOf<AccommodateCategory?>() to accommodateCategoryNavType
+            )
+        )
 
     private val _filter =
         MutableStateFlow(RoomSearchFilter())
@@ -60,6 +76,20 @@ class SearchViewModel @Inject constructor(
                     }
                 }
 
+            route.category?.let { cat ->
+                _filter.update { current ->
+
+                    when (cat.title) {
+                        "Boys Hostel" , "Bachelor Sublet" -> current.copy(gender = Gender.MALE.name)
+                        "Girls Hostel" -> current.copy(gender = Gender.FEMALE.name)
+                        "Independent Flat" , "Family Homes" -> current.copy(roomType = RoomType.FAMILY)
+                        "Attached Bath AC" -> current.copy(keyword = "Attached Bath AC")
+                        else -> current
+                    }
+
+                }
+            }
+
             roomLoader.loadFirst()
         }
     }
@@ -82,7 +112,7 @@ class SearchViewModel @Inject constructor(
                     put("keyword", it)
                 }
 
-            current.division
+            /*current.division
                 .takeIf { it.isNotBlank() }
                 ?.let { put("division", it) }
 
@@ -92,7 +122,7 @@ class SearchViewModel @Inject constructor(
 
             current.area
                 .takeIf { it.isNotBlank() }
-                ?.let { put("area", it) }
+                ?.let { put("area", it) }*/
 
             current.roomType
                 ?.let { put("roomType", it.name) }

@@ -10,6 +10,7 @@ import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.ui.graphics.vector.ImageVector
 import dev.abdullah.messseat.data.dto.property.PropertyResponse
 import dev.abdullah.messseat.data.dto.tenant.RoomTenantResponse
+import dev.abdullah.messseat.features.tenant.home.components.AccommodateCategory
 import kotlinx.serialization.Serializable
 
 interface NavRoute
@@ -52,7 +53,7 @@ sealed interface TenantRoute : NavRoute {
     data object Home : TenantRoute
 
     @Serializable
-    data object Search : TenantRoute
+    data class Search(val category: AccommodateCategory? = null) : TenantRoute
 
     // --- others routes ---
     @Serializable
@@ -64,7 +65,7 @@ sealed interface TenantRoute : NavRoute {
     companion object {
         val TABS = setOf(
             BottomNavItem("Home", Icons.Outlined.Dashboard, Home),
-            BottomNavItem("Search", Icons.Outlined.Search, Search),
+            BottomNavItem("Search", Icons.Outlined.Search, Search()),
             BottomNavItem("Chat", Icons.Outlined.ChatBubble, SharedRoute.Chat, true),
             BottomNavItem("Settings", Icons.Outlined.Settings, SharedRoute.Settings),
         )

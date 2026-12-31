@@ -22,6 +22,7 @@ import dev.abdullah.messseat.core.presentation.widgets.UiState
 import dev.abdullah.messseat.core.utils.greeting
 import dev.abdullah.messseat.domain.model.User
 import dev.abdullah.messseat.features.tenant.home.components.AccommodateCategoriesSection
+import dev.abdullah.messseat.features.tenant.home.components.AccommodateCategory
 import dev.abdullah.messseat.features.tenant.home.components.AccountDropdownOption
 import dev.abdullah.messseat.features.tenant.home.components.CampusSafeSpaceCard
 import dev.abdullah.messseat.features.tenant.home.components.NearByLabel
@@ -79,13 +80,13 @@ fun HomeScreen(
                 ) {
 
                     item {
-                        CampusSafeSpaceCard { onNavigateBottom(TenantRoute.Search) }
+                        CampusSafeSpaceCard { onNavigateBottom(TenantRoute.Search()) }
 
                         AppSpacer(Space.listGap)
-                        AccommodateCategoriesSection { onNavigateBottom(TenantRoute.Search) }
+                        AccommodateCategoriesSection { onNavigateBottom(TenantRoute.Search(it)) }
 
                         AppSpacer(Space.listGap)
-                        NearByLabel { onNavigateBottom(TenantRoute.Search) }
+                        NearByLabel { onNavigateBottom(TenantRoute.Search()) }
                     }
 
                     items(s.data) { r ->

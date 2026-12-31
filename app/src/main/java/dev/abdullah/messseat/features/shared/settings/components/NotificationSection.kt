@@ -16,6 +16,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.rounded.VolumeUp
+import androidx.compose.material.icons.filled.Notifications
+import androidx.compose.material.icons.filled.PersonAdd
 import androidx.compose.material.icons.rounded.NotificationsActive
 import androidx.compose.material.icons.rounded.NotificationsOff
 import androidx.compose.material.icons.rounded.Repeat
@@ -46,6 +48,7 @@ fun NotificationSection(
     modifier: Modifier = Modifier,
     viewModel: SettingsViewModel,
     onRequestNotifications:()-> Unit,
+    onNavigateNotification:()-> Unit,
 ) {
 
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -68,7 +71,11 @@ fun NotificationSection(
                 )
             }
 
-
+            ActionRow(
+                title = "Notifications",
+                icon = Icons.Default.Notifications,
+                onClick = onNavigateNotification
+            )
 
             SwitchRow(
                 "In-App Notifications",
